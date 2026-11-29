@@ -1,0 +1,26 @@
+{
+  "name": "nyayasetu",
+  "version": "1.0.0",
+  "description": "Hardware-Constrained Hierarchical Statutory Retrieval and Deterministic Verification Engine for the Bharatiya Nyaya Sanhita (BNS 2023)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test src/tests/normalizer.test.js src/tests/retrieval.test.js src/tests/verifier.test.js src/tests/crosswalk.test.js && node src/tests/test_server.js",
+    "benchmark": "node src/tests/benchmark_runner.js"
+  },
+  "keywords": [
+    "bns-2023",
+    "legal-ai",
+    "access-to-justice",
+    "indian-patent-3k",
+    "deterministic-rag",
+    "low-latency"
+  ],
+  "author": "NyayaSetu Engineering Team",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

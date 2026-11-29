@@ -1,0 +1,60 @@
+{
+  "stopTokens": [
+    "mera", "meri", "mere", "mujhe", "mujhko", "humko", "apna", "apni", "apne",
+    "kya", "kaise", "kyun", "kab", "kahan", "kaun", "kisko", "kisne",
+    "bataiye", "batao", "bataiye na", "madad", "help", "please", "kripya", "sahab", "sir", "namaste", "pranam",
+    "hai", "hain", "tha", "the", "thi", "hoga", "hogi", "raha", "rahe", "rahi", "kar", "karein", "karna", "diya", "le",
+    "aur", "ya", "par", "lekin", "magar", "se", "ko", "ne", "me", "mein", "pe", "tak", "bhi", "to", "hi",
+    "lagta", "lagega", "lagegi", "karega", "karegi", "hota", "hote", "hoti"
+  ],
+  "phoneticClusters": {
+    "cheating": [
+      "dhoka", "dhokha", "dhokhadhadi", "dhokhebaazi", "thagi", "thug", "thaga",
+      "paisa hadap", "ghotala", "fraud", "scam", "chhal", "viswasghat"
+    ],
+    "theft": [
+      "chori", "chor", "chura", "churaya", "chura liya", "stolen", "pocket maar",
+      "samaan chori", "bike chori", "car chori"
+    ],
+    "snatching": [
+      "snatching", "jhapattamari", "chain snatch", "mobile snatch", "chheena",
+      "chheen", "chheen liya", "hath se le bhaga", "jhapatta"
+    ],
+    "murder": [
+      "murder", "hatya", "maar dala", "jaan se maar", "jaan le li", "katl", "qatl",
+      "khatam kar diya", "homicide"
+    ],
+    "threat": [
+      "dhamki", "dhamkaya", "jaan se marne ki dhamki", "blackmail", "daraya",
+      "terrorize", "intimidation"
+    ],
+    "assault": [
+      "marpeet", "peeta", "mara", "chot", "hathapaai", "dandey se mara", "beating",
+      "assault", "ghayal", "fracture"
+    ],
+    "domestic_violence": [
+      "sasural", "pati ne mara", "dahej", "dowry", "gharelu hinsa", "pratadna",
+      "tang karna", "dahej maang rahe"
+    ],
+    "molestation": [
+      "chedchad", "chedkhani", "badtamizi", "aurat ke sath jabarjasti", "eve teasing",
+      "molestation", "outrage modesty"
+    ],
+    "extortion": [
+      "rangdari", "vasooli", "hafta", "hafta vasooli", "gundagardi karke paise", "extortion"
+    ],
+    "forgery": [
+      "farzi", "nakli sign", "fake document", "farzi dastavez", "kootrachna", "forged"
+    ],
+    "defamation": [
+      "manhani", "badnami", "izzat kharab", "gali galoch", "social media par badnam", "defame"
+    ],
+    "accident": [
+      "accident", "thok diya", "gaadi chadhayi", "rash driving", "hit and run", "takkar mar di"
+    ]
+  },
+  "ipcRegexPatterns": [
+    { "pattern": "(?:ipc|dhara|section|sec)\\s*([0-9]{2,3}[a-zA-Z]?)", "flag": "gi" },
+    { "pattern": "([0-9]{2,3}[a-zA-Z]?)\\s*(?:ipc|lagti|lagi|lagegi)", "flag": "gi" }
+  ]
+}
