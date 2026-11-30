@@ -34,22 +34,32 @@ const MIME_TYPES = {
 };
 
 function parseJsonBody(req) {
-  if (req.body && typeof req.body === 'object') {
-    return Promise.resolve(req.body);
-  }
-  if (typeof req.body === 'string' && req.body.trim()) {
-    try {
-      return Promise.resolve(JSON.parse(req.body));
-    } catch (e) {
-      return Promise.reject(new Error('Invalid JSON'));
+  if (req.body !== undefined && req.body !== null) {
+    if (Buffer.isBuffer(req.body)) {
+      try {
+        return Promise.resolve(JSON.parse(req.body.toString('utf8')));
+      } catch (e) {
+        return Promise.resolve({});
+      }
+    }
+    if (typeof req.body === 'string' && req.body.trim()) {
+      try {
+        return Promise.resolve(JSON.parse(req.body));
+      } catch (e) {
+        return Promise.resolve({});
+      }
+    }
+    if (typeof req.body === 'object') {
+      return Promise.resolve(req.body);
     }
   }
-  if (req.readableEnded) {
-    return Promise.resolve({});
-  }
+
   return new Promise((resolve) => {
     let body = '';
-    const timer = setTimeout(() => resolve({}), 300);
+    const timer = setTimeout(() => {
+      try { resolve(body ? JSON.parse(body) : {}); } catch (e) { resolve({}); }
+    }, 500);
+
     req.on('data', chunk => {
       body += chunk;
       if (body.length > 1e6) { // 1MB ceiling
