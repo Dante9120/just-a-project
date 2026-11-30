@@ -2,7 +2,6 @@
   "name": "nyayasetu",
   "version": "1.0.0",
   "description": "Hardware-Constrained Hierarchical Statutory Retrieval and Deterministic Verification Engine for the Bharatiya Nyaya Sanhita (BNS 2023)",
-  "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
