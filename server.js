@@ -139,19 +139,7 @@ function resolveStaticPath(pathname) {
 export async function requestHandler(req, res) {
   const host = req.headers.host || 'localhost';
   const parsedUrl = new URL(req.url, `http://${host}`);
-  
-  // 1. First check explicit path query param passed by Vercel rewrites
-  let pathname = parsedUrl.searchParams.get('path');
-  
-  // 2. If not present, check x-matched-path header or fallback to parsedUrl.pathname
-  if (!pathname) {
-    let raw = req.headers['x-matched-path'] || parsedUrl.pathname || '/';
-    raw = raw.split('?')[0];
-    pathname = (raw === '/server.js' || raw === '') ? '/' : raw;
-  }
-
-  // Ensure trailing slash or queries are normalized
-  pathname = pathname.split('?')[0];
+  const rawUrl = req.url;
 
   // Handle CORS Pre-flight
   if (req.method === 'OPTIONS') {
@@ -162,6 +150,38 @@ export async function requestHandler(req, res) {
     });
     return res.end();
   }
+
+  // Determine effective pathname
+  let pathname = parsedUrl.pathname;
+  const pathParam = parsedUrl.searchParams.get('path');
+  if (pathParam) {
+    pathname = pathParam;
+  } else if (pathname === '/server.js' || pathname === '') {
+    const matched = req.headers['x-matched-path'];
+    if (matched && !matched.includes('server.js')) {
+      pathname = matched.split('?')[0];
+    } else {
+      pathname = '/';
+    }
+  }
+
+  // Direct keyword matching for fail-safe API routing across any cloud proxy
+  if (rawUrl.includes('/api/health') || pathname.endsWith('/health')) {
+    pathname = '/api/health';
+  } else if (rawUrl.includes('/api/query') || pathname.endsWith('/query')) {
+    pathname = '/api/query';
+  } else if (rawUrl.includes('/api/benchmark') || pathname.endsWith('/benchmark')) {
+    pathname = '/api/benchmark';
+  } else if (rawUrl.includes('/api/verify-citation') || pathname.endsWith('/verify-citation')) {
+    pathname = '/api/verify-citation';
+  } else if (rawUrl.includes('/api/bns-sections') || pathname.endsWith('/bns-sections')) {
+    pathname = '/api/bns-sections';
+  } else if (rawUrl.includes('/api/crosswalk') || pathname.endsWith('/crosswalk')) {
+    pathname = '/api/crosswalk';
+  }
+
+  // Clean trailing query strings
+  pathname = pathname.split('?')[0];
 
   // --- API ROUTES ---
   if (pathname.startsWith('/api/') || pathname === '/api') {
