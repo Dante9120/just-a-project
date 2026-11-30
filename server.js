@@ -141,6 +141,9 @@ export async function requestHandler(req, res) {
   const parsedUrl = new URL(req.url, `http://${host}`);
   const rawUrl = req.url;
 
+  res.setHeader('X-Debug-RawUrl', rawUrl);
+  res.setHeader('X-Debug-Host', host);
+
   // Handle CORS Pre-flight
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -182,6 +185,8 @@ export async function requestHandler(req, res) {
 
   // Clean trailing query strings
   pathname = pathname.split('?')[0];
+
+  res.setHeader('X-Debug-Pathname', pathname);
 
   // --- API ROUTES ---
   if (pathname.startsWith('/api/') || pathname === '/api') {
