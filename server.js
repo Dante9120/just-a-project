@@ -136,7 +136,15 @@ function resolveStaticPath(pathname) {
 export async function requestHandler(req, res) {
   const host = req.headers.host || 'localhost';
   const parsedUrl = new URL(req.url, `http://${host}`);
-  const pathname = parsedUrl.pathname;
+  
+  // Resolve pathname from Vercel rewrite headers or parsed URL
+  let pathname = req.headers['x-matched-path'] 
+    || parsedUrl.searchParams.get('path') 
+    || parsedUrl.pathname;
+  
+  if (pathname === '/server.js' || pathname === '') {
+    pathname = '/';
+  }
 
   // Handle CORS Pre-flight
   if (req.method === 'OPTIONS') {
