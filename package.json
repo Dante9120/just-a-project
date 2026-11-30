@@ -22,5 +22,9 @@
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "docx": "^9.16.2",
+    "pdfkit": "^0.21.0"
   }
 }

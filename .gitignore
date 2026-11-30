@@ -1,1 +1,6 @@
-.vercel
+node_modules/
+.vercel/
+*.log
+edge_test.pdf
+test_check.pdf
+test_uncompressed.pdf
