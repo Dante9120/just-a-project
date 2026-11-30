@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { requestHandler } from '../../local_server.js';
+import { requestHandler } from '../../server.js';
 
 async function testSuite() {
   console.log('[TEST] Starting in-memory HTTP server verification...');

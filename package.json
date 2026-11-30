@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Hardware-Constrained Hierarchical Statutory Retrieval and Deterministic Verification Engine for the Bharatiya Nyaya Sanhita (BNS 2023)",
   "type": "module",
+  "main": "server.js",
   "scripts": {
-    "start": "node local_server.js",
-    "dev": "node local_server.js",
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "node --test src/tests/normalizer.test.js src/tests/retrieval.test.js src/tests/verifier.test.js src/tests/crosswalk.test.js && node src/tests/test_server.js",
     "benchmark": "node src/tests/benchmark_runner.js"
   },
