@@ -156,37 +156,38 @@ export async function requestHandler(req, res) {
 
   // Determine effective pathname
   let pathname = parsedUrl.pathname;
-  const pathParam = parsedUrl.searchParams.get('path');
-  if (pathParam) {
-    pathname = pathParam;
-  } else if (pathname === '/server.js' || pathname === '') {
-    const matched = req.headers['x-matched-path'];
-    if (matched && !matched.includes('server.js')) {
-      pathname = matched.split('?')[0];
+  const apiParam = parsedUrl.searchParams.get('api');
+  if (apiParam) {
+    pathname = '/api/' + apiParam;
+  } else {
+    const pathParam = parsedUrl.searchParams.get('path');
+    if (pathParam && pathParam !== '/server.js') {
+      pathname = pathParam;
     } else {
-      pathname = '/';
+      const matched = req.headers['x-matched-path'];
+      if (matched && !matched.includes('server.js')) {
+        pathname = matched.split('?')[0];
+      }
     }
   }
 
   // Direct keyword matching for fail-safe API routing across any cloud proxy
-  if (rawUrl.includes('/api/health') || pathname.endsWith('/health')) {
+  if (rawUrl.includes('/api/health') || pathname.endsWith('/health') || apiParam === 'health') {
     pathname = '/api/health';
-  } else if (rawUrl.includes('/api/query') || pathname.endsWith('/query')) {
+  } else if (rawUrl.includes('/api/query') || pathname.endsWith('/query') || apiParam === 'query') {
     pathname = '/api/query';
-  } else if (rawUrl.includes('/api/benchmark') || pathname.endsWith('/benchmark')) {
+  } else if (rawUrl.includes('/api/benchmark') || pathname.endsWith('/benchmark') || apiParam === 'benchmark') {
     pathname = '/api/benchmark';
-  } else if (rawUrl.includes('/api/verify-citation') || pathname.endsWith('/verify-citation')) {
+  } else if (rawUrl.includes('/api/verify-citation') || pathname.endsWith('/verify-citation') || apiParam === 'verify-citation') {
     pathname = '/api/verify-citation';
-  } else if (rawUrl.includes('/api/bns-sections') || pathname.endsWith('/bns-sections')) {
+  } else if (rawUrl.includes('/api/bns-sections') || pathname.endsWith('/bns-sections') || apiParam === 'bns-sections') {
     pathname = '/api/bns-sections';
-  } else if (rawUrl.includes('/api/crosswalk') || pathname.endsWith('/crosswalk')) {
+  } else if (rawUrl.includes('/api/crosswalk') || pathname.endsWith('/crosswalk') || apiParam === 'crosswalk') {
     pathname = '/api/crosswalk';
   }
 
   // Clean trailing query strings
   pathname = pathname.split('?')[0];
-
-  res.setHeader('X-Debug-Pathname', pathname);
 
   // --- API ROUTES ---
   if (pathname.startsWith('/api/') || pathname === '/api') {

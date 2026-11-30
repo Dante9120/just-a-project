@@ -3,11 +3,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/server.js?path=/api/$1"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/server.js?path=/$1"
+      "destination": "/server.js?api=$1"
     }
   ]
 }
