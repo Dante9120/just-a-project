@@ -1,9 +1,7 @@
-import fs from 'node:fs';
 import { telemetryEngine } from '../src/core/telemetry.js';
 import { verifier } from '../src/core/verifier.js';
 import { crosswalk } from '../src/core/crosswalk.js';
-
-const bnsCorpus = JSON.parse(fs.readFileSync(new URL('../src/data/bns_corpus.json', import.meta.url), 'utf8'));
+import { bnsCorpus } from '../src/data/bns_corpus.js';
 
 export default async function handler(req, res) {
   // CORS Headers
@@ -38,13 +36,18 @@ export default async function handler(req, res) {
       if (typeof body === 'string') {
         try { body = JSON.parse(body || '{}'); } catch (e) { body = {}; }
       }
-      if (!body) {
-        // Fallback for raw streams
+      if (!body || Object.keys(body).length === 0) {
         body = await new Promise((resolve) => {
           let str = '';
+          const timer = setTimeout(() => resolve({}), 250);
           req.on('data', chunk => str += chunk);
           req.on('end', () => {
+            clearTimeout(timer);
             try { resolve(JSON.parse(str || '{}')); } catch (e) { resolve({}); }
+          });
+          req.on('error', () => {
+            clearTimeout(timer);
+            resolve({});
           });
         });
       }
@@ -65,12 +68,18 @@ export default async function handler(req, res) {
       if (typeof body === 'string') {
         try { body = JSON.parse(body || '{}'); } catch (e) { body = {}; }
       }
-      if (!body) {
+      if (!body || Object.keys(body).length === 0) {
         body = await new Promise((resolve) => {
           let str = '';
+          const timer = setTimeout(() => resolve({}), 250);
           req.on('data', chunk => str += chunk);
           req.on('end', () => {
+            clearTimeout(timer);
             try { resolve(JSON.parse(str || '{}')); } catch (e) { resolve({}); }
+          });
+          req.on('error', () => {
+            clearTimeout(timer);
+            resolve({});
           });
         });
       }
@@ -98,24 +107,37 @@ export default async function handler(req, res) {
         id: candidateId,
         section: candidateId,
         title: 'Unverified Citation',
-        chapter: 'Unknown'
+        category: 'GENERAL',
+        categoryMask: 0,
+        punishment: 'Unverified',
+        elements: [],
+        gazetteText: ''
       };
-      const verification = verifier.verify(candidateNode, legacyIpc);
+      const verified = verifier.verify(candidateNode, legacyIpc);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
-      return res.end(JSON.stringify(verification));
+      return res.end(JSON.stringify(verified));
     }
 
+    // Default API Info
     res.statusCode = 200;
     res.setHeader('Content-Type', 'application/json');
     return res.end(JSON.stringify({
-      status: 'NyayaSetu Serverless API Online',
-      endpoints: ['/api/query', '/api/benchmark', '/api/health']
+      name: 'NyayaSetu BNS 2023 Statutory Reasoning Engine',
+      version: '1.0.0',
+      status: 'ONLINE',
+      spec: 'Indian Patents Act 1970 - Section 3(k) Compliant Technical Process',
+      endpoints: [
+        '/api/health',
+        '/api/query',
+        '/api/benchmark',
+        '/api/bns-sections',
+        '/api/verify-citation'
+      ]
     }));
   } catch (err) {
-    console.error('API Error:', err);
     res.statusCode = 500;
     res.setHeader('Content-Type', 'application/json');
-    return res.end(JSON.stringify({ error: err.message || 'Internal error' }));
+    return res.end(JSON.stringify({ error: err.message, stack: err.stack }));
   }
 }

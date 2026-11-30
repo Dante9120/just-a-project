@@ -1,5 +1,5 @@
 /**
- * NyayaSetu Production Server
+ * NyayaSetu Local Development Server
  * Native Node.js HTTP/1.1 & HTTP/2 Server
  * Zero external dependencies. Starts up in <40ms.
  */
@@ -13,7 +13,7 @@ import { indexer } from './src/core/indexer.js';
 import { verifier } from './src/core/verifier.js';
 import { crosswalk } from './src/core/crosswalk.js';
 import { telemetryEngine } from './src/core/telemetry.js';
-const bnsCorpus = JSON.parse(fs.readFileSync(new URL('./src/data/bns_corpus.json', import.meta.url), 'utf8'));
+import { bnsCorpus } from './src/data/bns_corpus.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
