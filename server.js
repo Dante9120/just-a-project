@@ -98,10 +98,13 @@ function serveStatic(req, res, filePath) {
         res.end('500 Internal Server Error');
       }
     } else {
+      const cacheHeader = ext === '.html' 
+        ? 'no-cache, no-store, must-revalidate' 
+        : 'public, max-age=86400';
       res.writeHead(200, {
         'Content-Type': contentType,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'public, max-age=3600'
+        'Cache-Control': cacheHeader
       });
       res.end(content);
     }
@@ -137,14 +140,18 @@ export async function requestHandler(req, res) {
   const host = req.headers.host || 'localhost';
   const parsedUrl = new URL(req.url, `http://${host}`);
   
-  // Resolve pathname from Vercel rewrite headers or parsed URL
-  let pathname = req.headers['x-matched-path'] 
-    || parsedUrl.searchParams.get('path') 
-    || parsedUrl.pathname;
+  // 1. First check explicit path query param passed by Vercel rewrites
+  let pathname = parsedUrl.searchParams.get('path');
   
-  if (pathname === '/server.js' || pathname === '') {
-    pathname = '/';
+  // 2. If not present, check x-matched-path header or fallback to parsedUrl.pathname
+  if (!pathname) {
+    let raw = req.headers['x-matched-path'] || parsedUrl.pathname || '/';
+    raw = raw.split('?')[0];
+    pathname = (raw === '/server.js' || raw === '') ? '/' : raw;
   }
+
+  // Ensure trailing slash or queries are normalized
+  pathname = pathname.split('?')[0];
 
   // Handle CORS Pre-flight
   if (req.method === 'OPTIONS') {
