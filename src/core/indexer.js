@@ -7,7 +7,9 @@
  * - Tier-2: Quantized sparse-dense structural ranking
  */
 
-import bnsCorpus from '../data/bns_corpus.json' with { type: 'json' };
+import fs from 'node:fs';
+
+const bnsCorpus = JSON.parse(fs.readFileSync(new URL('../data/bns_corpus.json', import.meta.url), 'utf8'));
 
 export const CATEGORY_BITMASKS = {
   STATE: 1 << 0,             // 0x01 (Bit 0)

@@ -13,7 +13,7 @@ import { indexer } from './src/core/indexer.js';
 import { verifier } from './src/core/verifier.js';
 import { crosswalk } from './src/core/crosswalk.js';
 import { telemetryEngine } from './src/core/telemetry.js';
-import bnsCorpus from './src/data/bns_corpus.json' with { type: 'json' };
+const bnsCorpus = JSON.parse(fs.readFileSync(new URL('./src/data/bns_corpus.json', import.meta.url), 'utf8'));
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +30,16 @@ const MIME_TYPES = {
 };
 
 function parseJsonBody(req) {
+  if (req.body && typeof req.body === 'object') {
+    return Promise.resolve(req.body);
+  }
+  if (typeof req.body === 'string' && req.body.trim()) {
+    try {
+      return Promise.resolve(JSON.parse(req.body));
+    } catch (e) {
+      return Promise.reject(new Error('Invalid JSON'));
+    }
+  }
   return new Promise((resolve, reject) => {
     let body = '';
     req.on('data', chunk => {

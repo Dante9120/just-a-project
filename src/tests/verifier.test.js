@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { verifier } from '../core/verifier.js';
-import bnsCorpus from '../data/bns_corpus.json' with { type: 'json' };
+
+const bnsCorpus = JSON.parse(fs.readFileSync(new URL('../data/bns_corpus.json', import.meta.url), 'utf8'));
 
 test('Verifier: Validates canonical BNS section against Gazette SHA-256 digest', () => {
   const node = bnsCorpus.find(n => n.id === 'BNS_103_1');

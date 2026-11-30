@@ -6,9 +6,11 @@
  * Intercepts hallucinations and obsolete penal provisions before socket transmission.
  */
 
+import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import bnsCorpus from '../data/bns_corpus.json' with { type: 'json' };
 import { crosswalk } from './crosswalk.js';
+
+const bnsCorpus = JSON.parse(fs.readFileSync(new URL('../data/bns_corpus.json', import.meta.url), 'utf8'));
 
 export class DeterministicCitationVerifier {
   constructor() {

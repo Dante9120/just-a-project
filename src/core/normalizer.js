@@ -6,7 +6,9 @@
  * over multilingual and code-mixed (Hinglish/Indic) statutory queries.
  */
 
-import lexicon from '../data/indic_lexicon.json' with { type: 'json' };
+import fs from 'node:fs';
+
+const lexicon = JSON.parse(fs.readFileSync(new URL('../data/indic_lexicon.json', import.meta.url), 'utf8'));
 
 export class IndicPhoneticNormalizer {
   constructor(bufferCapacity = 8192) {
